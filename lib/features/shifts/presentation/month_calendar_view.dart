@@ -121,7 +121,24 @@ class _MonthCalendarViewState extends State<MonthCalendarView> {
   int _remindersCount(DateTime day) =>
       remindersOn(day, widget.events, widget.acknowledgedReminders).length;
 
-  Color _taskColor(ProjectTaskModel task) => colorForTask(task, widget.tasks);
+  /// The task title and the names of the people shown on it, for its bar.
+  String _barLabel(ProjectTaskModel task) {
+    final ids = task.assigneeIdsFrom(widget.shifts, widget.taskAssignments);
+    final names = [
+      for (final person in widget.people)
+        if (ids.contains(person.id) && !_hiddenPersonIds.contains(person.id))
+          person.name,
+    ];
+    return names.isEmpty ? task.title : "${task.title} · ${names.join(', ')}";
+  }
+
+  Color _taskColor(ProjectTaskModel task) => calendarTaskColor(
+    task: task,
+    allTasks: widget.tasks,
+    people: widget.people,
+    assigneeIds: task.assigneeIdsFrom(widget.shifts, widget.taskAssignments),
+    hiddenIds: _hiddenPersonIds,
+  );
 
   static const _numberAreaHeight = 26.0;
   static const _lanePitch = 15.0;
@@ -250,7 +267,7 @@ class _MonthCalendarViewState extends State<MonthCalendarView> {
           ),
         ),
         child: Text(
-          task.title,
+          _barLabel(task),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(

@@ -355,3 +355,22 @@ List<ProjectTaskModel> tasksForVisiblePeople(
         task,
   ];
 }
+
+/// The colour of a task's bar: the colour of the first of its people who is
+/// shown (in legend order), so the bar matches that person's chip. A colour the
+/// user set on the task itself wins, and a task with nobody shown keeps its own.
+Color calendarTaskColor({
+  required ProjectTaskModel task,
+  required Iterable<ProjectTaskModel> allTasks,
+  required List<CalendarPerson> people,
+  required Set<String> assigneeIds,
+  required Set<String> hiddenIds,
+}) {
+  if (task.color != null) return colorForTask(task, allTasks);
+  for (final person in people) {
+    if (assigneeIds.contains(person.id) && !hiddenIds.contains(person.id)) {
+      return colorForPerson(people, person.id).shade400;
+    }
+  }
+  return colorForTask(task, allTasks);
+}

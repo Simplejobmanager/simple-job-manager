@@ -448,6 +448,15 @@ class _TimeGridViewState extends State<TimeGridView> {
 
   /// The hours of [task] in [days]: its own, plus those of the shifts people
   /// have on it (hours are usually set per person), earliest first.
+  /// The colour of a task on this calendar (see calendarTaskColor).
+  Color _colorOf(ProjectTaskModel task) => calendarTaskColor(
+    task: task,
+    allTasks: widget.tasks,
+    people: widget.people,
+    assigneeIds: task.assigneeIdsFrom(widget.shifts, widget.taskAssignments),
+    hiddenIds: _hiddenPersonIds,
+  );
+
   List<(int, int)> _hourRanges(ProjectTaskModel task, List<DateTime> days) {
     // A task with its own hours is shown with those only. The hours of its
     // shifts count just for a task that has none, so an old shift time never
@@ -488,7 +497,7 @@ class _TimeGridViewState extends State<TimeGridView> {
     double columnWidth,
   ) {
     final task = placement.task;
-    final color = colorForTask(task, widget.tasks);
+    final color = _colorOf(task);
     final textColor = color.computeLuminance() > 0.5
         ? Colors.black87
         : Colors.white;
@@ -928,7 +937,7 @@ class _TimeGridViewState extends State<TimeGridView> {
     ];
     final Color color;
     if (task != null) {
-      color = colorForTask(task, widget.tasks);
+      color = _colorOf(task);
     } else if (block.peopleIds.isNotEmpty && widget.people.isNotEmpty) {
       color = colorForPerson(widget.people, block.peopleIds.first).shade400;
     } else {
