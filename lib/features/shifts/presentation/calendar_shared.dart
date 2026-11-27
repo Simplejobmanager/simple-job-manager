@@ -31,9 +31,28 @@ class CalendarPerson {
   final String? avatarUrl;
 }
 
+/// A colour for each person, and every person gets a different one: hues are
+/// spread by the golden angle, so a team of any size stays distinguishable.
 MaterialColor colorForPerson(List<CalendarPerson> people, String id) {
   final index = people.indexWhere((p) => p.id == id);
-  return employeeColors[(index < 0 ? 0 : index) % employeeColors.length];
+  return _personSwatch((index < 0 ? 0 : index) * 137.508);
+}
+
+MaterialColor _personSwatch(double hue) {
+  Color tone(double saturation, double lightness) =>
+      HSLColor.fromAHSL(1, hue % 360, saturation, lightness).toColor();
+  return MaterialColor(tone(0.65, 0.5).toARGB32(), {
+    50: tone(0.75, 0.94),
+    100: tone(0.75, 0.88),
+    200: tone(0.72, 0.8),
+    300: tone(0.7, 0.7),
+    400: tone(0.68, 0.6),
+    500: tone(0.65, 0.5),
+    600: tone(0.65, 0.44),
+    700: tone(0.62, 0.37),
+    800: tone(0.6, 0.3),
+    900: tone(0.6, 0.23),
+  });
 }
 
 CalendarPerson? personById(List<CalendarPerson> people, String id) =>
