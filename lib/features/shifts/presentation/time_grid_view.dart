@@ -186,6 +186,13 @@ class _TimeGridViewState extends State<TimeGridView> {
               if (!_hiddenPersonIds.add(id)) _hiddenPersonIds.remove(id);
             }),
             onShowAll: () => setState(_hiddenPersonIds.clear),
+            onOnly: (id) => setState(() {
+              _hiddenPersonIds
+                ..clear()
+                ..addAll(
+                  widget.people.map((p) => p.id).where((other) => other != id),
+                );
+            }),
           ),
         Row(
           children: [

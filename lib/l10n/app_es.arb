@@ -346,7 +346,7 @@
   "setNewPasswordTitle": "Crea una nueva contraseña",
   "taskAssigneesHint": "Puedes elegir entre las personas del equipo del proyecto. Las horas de cada una se fijan después en los turnos.",
   "taskAssigneesLabel": "Quién hace esta tarea",
-  "legendHint": "Cada color es una persona. Toca una persona para ocultar sus turnos y vuelve a tocar para mostrarlos.",
+  "legendHint": "El color identifica a la persona. Toca una persona para ocultar sus turnos y otra vez para mostrarlos. Mantén pulsado para ver solo a esa persona.",
   "legendShowAll": "Mostrar a todos",
   "legendTitle": "Personas en el calendario",
   "duplicateEntryError": "Eso ya existe.",

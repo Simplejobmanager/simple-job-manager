@@ -271,7 +271,7 @@ class _MonthCalendarViewState extends State<MonthCalendarView> {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontSize: 10,
+            fontSize: 11,
             fontWeight: FontWeight.w700,
             color: color.computeLuminance() > 0.5
                 ? Colors.black87
@@ -504,6 +504,13 @@ class _MonthCalendarViewState extends State<MonthCalendarView> {
               if (!_hiddenPersonIds.add(id)) _hiddenPersonIds.remove(id);
             }),
             onShowAll: () => setState(_hiddenPersonIds.clear),
+            onOnly: (id) => setState(() {
+              _hiddenPersonIds
+                ..clear()
+                ..addAll(
+                  widget.people.map((p) => p.id).where((other) => other != id),
+                );
+            }),
           ),
         if (widget.showProjectBars &&
             widget.projects.isNotEmpty &&

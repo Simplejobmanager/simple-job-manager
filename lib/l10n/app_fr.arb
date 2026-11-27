@@ -346,7 +346,7 @@
   "setNewPasswordTitle": "Définir un nouveau mot de passe",
   "taskAssigneesHint": "Vous pouvez choisir parmi l'équipe du projet. Les horaires de chacun se règlent ensuite dans les services.",
   "taskAssigneesLabel": "Qui fait cette tâche",
-  "legendHint": "Chaque couleur correspond à une personne. Touchez une personne pour masquer ses services, puis à nouveau pour les afficher.",
+  "legendHint": "La couleur désigne la personne. Touchez une personne pour masquer ses équipes, puis de nouveau pour les afficher. Maintenez appuyé pour ne voir que cette personne.",
   "legendShowAll": "Tout afficher",
   "legendTitle": "Personnes au planning",
   "duplicateEntryError": "Cela existe déjà.",

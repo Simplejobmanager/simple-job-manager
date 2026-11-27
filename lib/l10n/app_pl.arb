@@ -346,7 +346,7 @@
   "setNewPasswordTitle": "Ustaw nowe hasło",
   "taskAssigneesHint": "Do wyboru są osoby z zespołu projektu. Godziny pracy każdej z nich możesz ustawić potem w zmianach.",
   "taskAssigneesLabel": "Kto wykonuje zadanie",
-  "legendHint": "Kolor oznacza osobę. Kliknij osobę, aby ukryć jej zmiany, i jeszcze raz, aby je pokazać.",
+  "legendHint": "Kolor oznacza osobę. Kliknij osobę, aby ukryć jej zmiany, i jeszcze raz, aby je pokazać. Przytrzymaj, aby zobaczyć tylko tę osobę.",
   "legendShowAll": "Pokaż wszystkich",
   "legendTitle": "Osoby w grafiku",
   "duplicateEntryError": "Taki wpis już istnieje.",

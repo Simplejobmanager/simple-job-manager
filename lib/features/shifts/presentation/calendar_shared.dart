@@ -163,12 +163,14 @@ class LegendChip extends StatelessWidget {
     required this.color,
     required this.hidden,
     required this.onTap,
+    this.onLongPress,
   });
 
   final String name;
   final MaterialColor color;
   final bool hidden;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -177,6 +179,7 @@ class LegendChip extends StatelessWidget {
     return InkWell(
       borderRadius: BorderRadius.circular(16),
       onTap: onTap,
+      onLongPress: onLongPress,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
@@ -228,12 +231,16 @@ class PeopleLegend extends StatelessWidget {
     required this.hiddenIds,
     required this.onToggle,
     required this.onShowAll,
+    required this.onOnly,
   });
 
   final List<CalendarPerson> people;
   final Set<String> hiddenIds;
   final ValueChanged<String> onToggle;
   final VoidCallback onShowAll;
+
+  /// Long press: show only this person.
+  final ValueChanged<String> onOnly;
 
   @override
   Widget build(BuildContext context) {
@@ -301,6 +308,7 @@ class PeopleLegend extends StatelessWidget {
                   color: colorForPerson(people, person.id),
                   hidden: hiddenIds.contains(person.id),
                   onTap: () => onToggle(person.id),
+                  onLongPress: () => onOnly(person.id),
                 );
               },
             ),
