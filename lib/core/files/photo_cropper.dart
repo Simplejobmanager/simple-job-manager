@@ -104,7 +104,7 @@ class _PhotoCropScreenState extends State<PhotoCropScreen> {
                 withCircleUi: widget.circle,
                 // The photo moves and zooms under a fixed frame.
                 interactive: true,
-                fixCropRect: true,
+                fixCropRect: !widget.circle,
                 baseColor: Colors.black,
                 maskColor: Colors.black.withValues(alpha: 0.6),
                 onCropped: _onCropped,
